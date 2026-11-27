@@ -19,14 +19,16 @@ const rows = [
   {
     icon: Phone,
     label: 'Contact',
-    value: '+91 9654008400',
-    href: 'tel:+919654008400',
+    phones: [
+      { label: '+91 9654008400', href: 'tel:+919654008400' },
+      { label: '+91 9654008500', href: 'tel:+919654008500' },
+    ],
   },
   {
     icon: Mail,
     label: 'Email',
-    value: 'kartikashwanikumar@gmail.com, kartik_repoagency@rediff.com',
-    href: 'mailto:kartikashwanikumar@gmail.com',
+    value: 'kartik_repoagency@rediff.com',
+    href: 'mailto:kartik_repoagency@rediff.com',
   },
   {
     icon: Globe,
@@ -65,7 +67,7 @@ export default function BusinessInfoCard() {
       </header>
 
       <dl className="flex flex-1 flex-col gap-4">
-        {rows.map(({ icon: Icon, label, value, href, external }) => (
+        {rows.map(({ icon: Icon, label, value, href, external, phones }) => (
           <div key={label} className="flex items-start gap-3">
             <span className="mt-0.5 flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-brand-light text-brand">
               <Icon className="h-4 w-4" aria-hidden />
@@ -73,7 +75,21 @@ export default function BusinessInfoCard() {
             <div className="min-w-0">
               <dt className="text-xs font-semibold uppercase tracking-wider text-muted">{label}</dt>
               <dd className="mt-0.5 text-sm font-semibold text-ink sm:text-[15px]">
-                {href ? (
+                {phones ? (
+                  <div className="flex flex-wrap items-center gap-x-1 gap-y-1">
+                    {phones.map((phone, index) => (
+                      <span key={phone.href} className="inline-flex items-center gap-1">
+                        {index > 0 && <span className="text-muted">,</span>}
+                        <a
+                          href={phone.href}
+                          className="transition hover:text-brand focus:outline-none focus-visible:ring-2 focus-visible:ring-brand/40"
+                        >
+                          {phone.label}
+                        </a>
+                      </span>
+                    ))}
+                  </div>
+                ) : href ? (
                   <a
                     href={href}
                     className="transition hover:text-brand focus:outline-none focus-visible:ring-2 focus-visible:ring-brand/40"

@@ -4,7 +4,7 @@ export const companyInfo = {
   badge: "India's Premier Asset Recovery Agency",
   address: 'P-155, Plot No. 52, Gali No. 5, Phase-4, Shiv Vihar, Karawal Nagar, North East Delhi – 110094',
   phones: ['+91 96540 08400', '+91 96540 08500'],
-  email: 'kartikashwanikumar@gmail.com',
+  email: 'kartik_repoagency@rediff.com',
   hours: 'Monday – Saturday: 8:30 AM – 6:00 PM',
 };
 
